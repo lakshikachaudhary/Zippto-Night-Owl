@@ -572,7 +572,7 @@ fig_weekly.update_layout(
     )
 )
 
-st.plotly_chart(fig_weekly, use_container_width=True)
+st.plotly_chart(fig_weekly, width="stretch")
 
 # --------------------------------------------------
 # 9. CITY-WISE CONTRIBUTION MARGIN
@@ -639,7 +639,7 @@ fig_city.update_layout(
     )
 )
 
-st.plotly_chart(fig_city, use_container_width=True)
+st.plotly_chart(fig_city, width="stretch")
 
 
 # --------------------------------------------------
@@ -710,7 +710,7 @@ fig_period.update_layout(
     )
 )
 
-st.plotly_chart(fig_period, use_container_width=True)
+st.plotly_chart(fig_period, width="stretch")
 
 # --------------------------------------------------
 # 11. SUMMARY TABLE
