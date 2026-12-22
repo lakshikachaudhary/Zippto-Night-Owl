@@ -1,3 +1,4 @@
+
 # Zippto Night Owl — Night Delivery Business Analysis
 
 ## Project Overview
@@ -17,23 +18,24 @@ The analysis uses 16 weeks of order data to assess data quality, night delivery 
 ## Tools and Technologies
 
 - Python
-- Pandas
+- Pandas and NumPy
 - DuckDB and SQL
-- Streamlit
-- Plotly
+- Streamlit and Plotly
 - SciPy and Statsmodels
+- PyArrow
 - Git and GitHub
 
 ## Analysis Workflow
 
-1. Data inspection and quality assessment.
-2. City standardisation and timestamp conversion to IST.
-3. Duplicate handling and exclusion of test orders.
-4. Unit economics calculation, including rider, packaging, and night store costs.
-5. SQL-based analysis of the 12 business questions.
-6. Experiment analysis comparing free-delivery and control groups.
-7. Interactive dashboard development.
-8. Business recommendations and AI-usage assessment.
+1. Inspect the source datasets and assess data quality.
+2. Standardise city names and convert timestamps to IST.
+3. Identify and remove duplicate orders and exclude test orders.
+4. Separate delivered orders, refunds, and cancelled orders.
+5. Calculate unit economics, including rider, packaging, and night store costs.
+6. Answer the 12 business questions using SQL and DuckDB.
+7. Analyse the free-delivery experiment using customer-level metrics, statistical tests, and bootstrap confidence intervals.
+8. Develop an interactive dashboard.
+9. Prepare business recommendations and document AI assistance and verification.
 
 ## Key Findings
 
@@ -41,27 +43,27 @@ The analysis uses 16 weeks of order data to assess data quality, night delivery 
 - **Night contribution margin:** -₹21.52 per order.
 - **Day contribution margin:** ₹97.17 per order.
 - **Lowest night contribution margin by city:** Hyderabad at -₹52.14 per order.
-- **Free-delivery experiment:** 14.86% higher night orders per assigned customer than the control group.
-- **Profitability concern:** The free-delivery group had ₹19.17 lower contribution margin per assigned customer than the control group.
+- **Free-delivery experiment:** 14.86% more night orders per assigned user than the control group.
+- **Profitability concern:** The free-delivery group had ₹19.17 lower contribution margin per assigned user than the control group.
 
-These results indicate that increased night order frequency does not automatically translate into improved profitability.
+The experiment showed a statistically significant increase in night order frequency, but the conversion-rate difference was not statistically significant. Increased order frequency did not translate into improved contribution profitability.
 
 ## Project Structure
 
 ```text
 Zippto_Night_Owl/
-│
 ├── dashboard/
 │   ├── app.py
-│   ├── data_loader.py
-│
+│   └── data_loader.py
 ├── reports/
 │   ├── AI_Judgment.md
-│   └── CFO_Decision_Memo.md
-│
+│   ├── Business_Questions_Answers.md
+│   ├── CFO_Decision_Memo.md
+│   ├── Data_Quality_Report.md
+│   ├── Experiment_Analysis_Report.md
+│   └── Unit_Economics_Report.md
 ├── sql/
 │   └── business_questions.sql
-│
 ├── src/
 │   ├── inspect_data.py
 │   ├── inspect_quality.py
@@ -77,11 +79,9 @@ Zippto_Night_Owl/
 │   ├── analyze_unit_economics.py
 │   ├── answer_business_questions.py
 │   └── experiment_analysis.py
-│
 ├── data/
 │   ├── raw/
 │   └── processed/
-│
 ├── requirements.txt
 └── README.md
 ```
@@ -112,11 +112,27 @@ pip install -r requirements.txt
 
 ### 4. Add the dataset
 
-Place the competition-provided dataset in the expected `data/raw/dataset/` directory, subject to the competition's data-sharing rules.
+Place the competition-provided dataset in:
 
-### 5. Run the analysis scripts
+```text
+data/raw/dataset/
+```
 
-Run the scripts in the appropriate workflow order, beginning with data inspection and cleaning, followed by unit economics, business-question analysis, and experiment analysis.
+The raw and processed datasets are not included in this repository. Use the original competition-provided files and follow the competition's data-sharing rules.
+
+### 5. Run the analysis
+
+From the project root, execute the main scripts in this order:
+
+```powershell
+python .\src\inspect_data.py
+python .\src\clean_data.py
+python .\src\analyze_unit_economics.py
+python .\src\answer_business_questions.py
+python .\src\experiment_analysis.py
+```
+
+The cleaning and analysis scripts generate intermediate files under `data/processed/` and SQL output under `sql/`.
 
 ### 6. Launch the dashboard
 
@@ -126,19 +142,28 @@ streamlit run dashboard/app.py
 
 ## Reports
 
-- `reports/CFO_Decision_Memo.md` — Business recommendation and supporting evidence.
-- `reports/AI_Judgment.md` — Documentation of AI assistance, verification, and limitations.
+The reports document the methodology, findings, statistical analysis, and business recommendations.
+
+- [Data Quality Report](reports/Data_Quality_Report.md) — Data issues, cleaning decisions, and validation.
+- [Unit Economics Report](reports/Unit_Economics_Report.md) — Revenue, costs, and contribution margin analysis.
+- [Business Questions and Answers](reports/Business_Questions_Answers.md) — Answers to all 12 business questions.
+- [Experiment Analysis Report](reports/Experiment_Analysis_Report.md) — Free-delivery experiment, statistical tests, and confidence intervals.
+- [CFO Decision Memo](reports/CFO_Decision_Memo.md) — Business recommendations and decision rationale.
+- [AI Judgment](reports/AI_Judgment.md) — AI assistance, verification steps, and limitations.
 
 ## Data and Reproducibility
 
-The raw and processed datasets are excluded from this repository because redistribution permissions have not yet been confirmed. The analysis requires the original competition dataset to be placed in the expected local directory.
+The raw and processed datasets are excluded from this repository because redistribution permissions have not been confirmed.
+
+The analysis requires the original competition dataset to be placed in the expected local directory before execution.
 
 ## Limitations
 
 - The analysis covers the available observation period and does not establish long-term profitability.
 - Experiment results are interpreted using statistical tests and confidence intervals.
 - Weekly changes are descriptive and should not be treated as proof of a novelty effect.
-- Contribution margin depends on the cost assumptions provided with the dataset.
+- Contribution margin depends on the cost assumptions provided with the competition dataset.
+- The analysis reflects the available data and does not establish causal explanations for every observed business outcome.
 
 ## Author
 
