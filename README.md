@@ -91,8 +91,8 @@ Zippto_Night_Owl/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Zippto_Night_Owl
+git clone https://github.com/lakshikachaudhary/Zippto-Night-Owl.git
+cd Zippto-Night-Owl
 ```
 
 ### 2. Create and activate a virtual environment
