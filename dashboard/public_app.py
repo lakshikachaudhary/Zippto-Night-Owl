@@ -1,0 +1,699 @@
+﻿from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+
+DATA_FILE = Path(__file__).resolve().parent / "public_dashboard_summary.csv"
+
+
+st.set_page_config(
+    page_title="Zippto Night Owl | Public Dashboard",
+    page_icon="🌙",
+    layout="wide",
+)
+
+# ---------------------------------------------------------
+# ZIPPTO NIGHT OWL ? MIDNIGHT DASHBOARD DESIGN
+# ---------------------------------------------------------
+
+st.sidebar.markdown("### Appearance")
+night_mode = st.sidebar.toggle("Night mode", value=False)
+
+if night_mode:
+    page_bg = "#080D1B"
+    panel_bg = "#142039"
+    text_color = "#F1F5FF"
+    muted_color = "#FFFFFF"
+    border_color = "rgba(148, 163, 184, 0.20)"
+    accent_color = "#A99BFF"
+    plot_template = "plotly_dark"
+    plot_font_color = "#FFFFFF"
+    gradient = "radial-gradient(ellipse at 10% 0%, rgba(91,76,190,.16), transparent 35%), #080D1B"
+else:
+    page_bg = "#F4F6FC"
+    panel_bg = "#FFFFFF"
+    text_color = "#17213A"
+    muted_color = "#64748B"
+    border_color = "rgba(71, 85, 105, 0.16)"
+    accent_color = "#6655D9"
+    plot_template = "plotly_white"
+    plot_font_color = "#334155"
+    gradient = "radial-gradient(ellipse at 10% 0%, rgba(139,124,246,.10), transparent 35%), #F4F6FC"
+
+theme_css = f"""
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+.stApp {{
+    background: {gradient};
+    color: {text_color};
+    font-family: 'DM Sans', sans-serif;
+}}
+
+[data-testid="stHeader"] {{
+    background: transparent;
+}}
+
+[data-testid="stMainBlockContainer"] {{
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}}
+
+[data-testid="stSidebar"] {{
+    background: {panel_bg};
+    border-right: 1px solid {border_color};
+}}
+
+[data-testid="stSidebar"] * {{
+    color: {text_color};
+}}
+
+h1, h2, h3 {{
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: {text_color} !important;
+    letter-spacing: -0.5px;
+}}
+
+h1 {{
+    font-size: 2.55rem !important;
+    font-weight: 700 !important;
+}}
+
+h2 {{
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+}}
+
+p, label, .stMarkdown {{
+    color: {text_color};
+}}
+
+[data-testid="stMetric"] {{
+    background: {panel_bg};
+    border: 1px solid {border_color};
+    border-radius: 16px;
+    padding: 19px 20px;
+    min-height: 118px;
+    box-shadow: 0 5px 18px rgba(30, 41, 59, 0.06);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}}
+
+[data-testid="stMetric"]:hover {{
+    transform: translateY(-3px);
+    border-color: {accent_color};
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.10);
+}}
+
+[data-testid="stMetricLabel"] {{
+    color: {muted_color} !important;
+    font-size: 0.83rem !important;
+    font-weight: 600 !important;
+}}
+
+[data-testid="stMetricValue"] {{
+    color: {text_color} !important;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+}}
+
+[data-testid="stMetricDelta"] {{
+    font-size: 0.8rem !important;
+}}
+
+[data-testid="stAlert"] {{
+    background: {panel_bg};
+    border: 1px solid {border_color};
+    border-radius: 13px;
+}}
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {{
+    background: {panel_bg};
+    border: 1px solid {border_color};
+    border-radius: 10px;
+}}
+
+[data-testid="stDataFrame"] {{
+    border: 1px solid {border_color};
+    border-radius: 13px;
+    overflow: hidden;
+}}
+
+hr {{
+    border-color: {border_color} !important;
+    margin-top: 1.8rem;
+    margin-bottom: 1.8rem;
+}}
+
+[data-testid="stCaptionContainer"] {{
+    color: {muted_color} !important;
+}}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {{
+    color: {accent_color} !important;
+}}
+
+footer, #MainMenu {{
+    visibility: hidden;
+}}
+
+@media (max-width: 768px) {{
+    [data-testid="stMainBlockContainer"] {{
+        padding: 1.2rem 1rem 2rem;
+    }}
+    h1 {{
+        font-size: 2rem !important;
+    }}
+    [data-testid="stMetric"] {{
+        min-height: 100px;
+        padding: 13px;
+    }}
+    [data-testid="stMetricValue"] {{
+        font-size: 1.25rem !important;
+    }}
+}}
+"""
+
+
+if night_mode:
+    info_bg = "#FFFFFF"
+    info_text = "#000000"
+    info_border = "#D1D5DB"
+else:
+    info_bg = "#EAF2FF"
+    info_text = "#24416A"
+    info_border = "#C8D9F4"
+
+theme_css += f"""
+/* Consistent text contrast in both themes */
+.stApp,
+.stApp p,
+.stApp li,
+.stApp label,
+.stApp span,
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stMarkdownContainer"] li,
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] p {{
+    color: {text_color} !important;
+}}
+
+/* Headings */
+.stApp h1, .stApp h2, .stApp h3,
+.stApp h4, .stApp h5, .stApp h6 {{
+    color: {text_color} !important;
+}}
+
+/* Captions and helper text */
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] p,
+.stApp small {{
+    color: {muted_color} !important;
+}}
+
+/* Dropdowns, multiselects and input text */
+.stApp [data-baseweb="select"],
+.stApp [data-baseweb="select"] *,
+.stApp [data-baseweb="input"],
+.stApp [data-baseweb="input"] *,
+.stApp input,
+.stApp textarea {{
+    color: {text_color} !important;
+}}
+
+/* Dropdown menus */
+[role="listbox"],
+[role="listbox"] *,
+[role="option"] {{
+    color: {text_color} !important;
+    background-color: {panel_bg} !important;
+}}
+
+/* Sidebar labels and text */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span {{
+    color: {text_color} !important;
+}}
+
+/* Alerts and information panels */
+[data-testid="stAlert"] {{
+    background: {info_bg} !important;
+    border: 1px solid {info_border} !important;
+    border-radius: 13px;
+}}
+
+[data-testid="stAlert"],
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {{
+    color: {info_text} !important;
+    opacity: 1 !important;
+}}
+
+/* Metric labels and values */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {{
+    color: {text_color} !important;
+}}
+
+/* Table surrounding text */
+[data-testid="stDataFrame"] {{
+    border-color: {border_color} !important;
+}}
+
+/* Toggle label */
+[data-testid="stToggle"] label,
+[data-testid="stToggle"] p {{
+    color: {text_color} !important;
+}}
+"""
+
+st.markdown(
+    "<style>" + theme_css + "</style>",
+    unsafe_allow_html=True,
+)
+
+
+
+@st.cache_data
+def load_public_data():
+    df = pd.read_csv(DATA_FILE)
+
+    required_columns = {
+        "city",
+        "hour_band",
+        "week_number",
+        "week_label",
+        "period",
+        "experiment_group",
+        "orders",
+        "total_gmv",
+        "total_contribution",
+        "on_time_orders",
+    }
+
+    missing = required_columns - set(df.columns)
+
+    if missing:
+        raise ValueError(f"Missing required columns: {sorted(missing)}")
+
+    return df
+
+
+def money(value):
+    return f"₹{value:,.2f}"
+
+
+st.title("🌙 Zippto Night Owl")
+st.subheader("Night Service Performance & Business Analytics")
+
+st.caption(
+    "Business performance dashboard | "
+    "Launch period: 28 September – 22 November 2026 | "
+    "Delivered orders only"
+)
+
+st.markdown(
+    """
+    <style>
+    .public-data-notice,
+    .public-data-notice *,
+    .public-data-notice p,
+    .public-data-notice strong,
+    .public-data-notice span {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        text-shadow: none !important;
+        filter: none !important;
+    }
+    .public-data-notice {
+        background: #FFFFFF !important;
+        border: 1px solid #D1D5DB;
+        border-left: 4px solid #60A5FA;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin: 12px 0 20px 0;
+        font-size: 0.96rem !important;
+        font-weight: 700 !important;
+        line-height: 1.7;
+    }
+    </style>
+    <div class="public-data-notice">
+        <strong>Public data notice</strong>
+        <p style="margin: 6px 0 0 0 !important;">
+            This public dashboard uses aggregated business data.
+            Individual order and customer records are not displayed.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+df = load_public_data()
+
+# Sidebar filters
+st.sidebar.header("Dashboard Filters")
+st.sidebar.caption("Leave a selection empty to include all values.")
+
+cities = sorted(df["city"].dropna().unique().tolist())
+hours = sorted(df["hour_band"].dropna().unique().tolist())
+weeks = (
+    df[["week_number", "week_label"]]
+    .drop_duplicates()
+    .sort_values("week_number")
+)
+
+groups = sorted(df["experiment_group"].dropna().unique().tolist())
+
+selected_cities = st.sidebar.multiselect("City", cities)
+selected_hours = st.sidebar.multiselect("Hour Band", hours)
+selected_weeks = st.sidebar.multiselect(
+    "Week",
+    weeks["week_label"].tolist(),
+)
+selected_groups = st.sidebar.multiselect("Experiment Group", groups)
+
+filtered = df.copy()
+
+if selected_cities:
+    filtered = filtered[filtered["city"].isin(selected_cities)]
+
+if selected_hours:
+    filtered = filtered[filtered["hour_band"].isin(selected_hours)]
+
+if selected_weeks:
+    filtered = filtered[filtered["week_label"].isin(selected_weeks)]
+
+if selected_groups:
+    filtered = filtered[
+        filtered["experiment_group"].isin(selected_groups)
+    ]
+
+if filtered.empty:
+    st.warning("No data matches the selected filters. Change or clear your filters.")
+    st.stop()
+
+# Aggregate KPI calculations
+total_orders = int(filtered["orders"].sum())
+total_gmv = filtered["total_gmv"].sum()
+total_contribution = filtered["total_contribution"].sum()
+on_time_orders = int(filtered["on_time_orders"].sum())
+
+aov = total_gmv / total_orders
+contribution_per_order = total_contribution / total_orders
+on_time_rate = on_time_orders / total_orders * 100
+
+st.divider()
+st.subheader("Business Performance")
+
+k1, k2, k3, k4, k5 = st.columns(5)
+
+k1.metric("Delivered Orders", f"{total_orders:,}")
+k2.metric("Total GMV", money(total_gmv))
+k3.metric("Average Order Value", money(aov))
+k4.metric("Contribution / Order", money(contribution_per_order))
+k5.metric("On-Time Delivery", f"{on_time_rate:.2f}%")
+
+st.caption(
+    f"Total contribution after store costs: {money(total_contribution)}"
+)
+
+# Period-level comparison
+st.divider()
+st.subheader("Day vs Night Performance")
+
+period_data = (
+    filtered.groupby("period", as_index=False)
+    .agg(
+        orders=("orders", "sum"),
+        total_gmv=("total_gmv", "sum"),
+        total_contribution=("total_contribution", "sum"),
+        on_time_orders=("on_time_orders", "sum"),
+    )
+)
+
+period_data["aov"] = (
+    period_data["total_gmv"] / period_data["orders"]
+)
+
+period_data["contribution_per_order"] = (
+    period_data["total_contribution"] / period_data["orders"]
+)
+
+period_data["on_time_rate"] = (
+    period_data["on_time_orders"] / period_data["orders"] * 100
+)
+
+day = period_data[period_data["period"] == "Day"]
+night = period_data[period_data["period"] == "Night"]
+
+if not day.empty and not night.empty:
+    day_row = day.iloc[0]
+    night_row = night.iloc[0]
+
+    c1, c2 = st.columns(2)
+
+    with c1:
+        st.markdown("### ☀️ Day")
+        st.metric("Orders", f"{int(day_row['orders']):,}")
+        st.metric(
+            "Contribution / Order",
+            money(day_row["contribution_per_order"]),
+        )
+        st.metric("On-Time Delivery", f"{day_row['on_time_rate']:.2f}%")
+
+    with c2:
+        st.markdown("### 🌙 Night")
+        st.metric("Orders", f"{int(night_row['orders']):,}")
+        st.metric(
+            "Contribution / Order",
+            money(night_row["contribution_per_order"]),
+        )
+        st.metric("On-Time Delivery", f"{night_row['on_time_rate']:.2f}%")
+
+st.dataframe(
+    period_data.rename(
+        columns={
+            "period": "Service Period",
+            "orders": "Delivered Orders",
+            "total_gmv": "Total GMV",
+            "total_contribution": "Total Contribution",
+            "aov": "Average Order Value",
+            "contribution_per_order": "Contribution / Order",
+            "on_time_rate": "On-Time Rate (%)",
+            "on_time_orders": "On-Time Orders",
+        }
+    ).style.format(
+        {
+            "Total GMV": "₹{:,.2f}",
+            "Total Contribution": "₹{:,.2f}",
+            "Average Order Value": "₹{:,.2f}",
+            "Contribution / Order": "₹{:,.2f}",
+            "On-Time Rate (%)": "{:.2f}%",
+        }
+    ),
+    width="stretch",
+    hide_index=True,
+)
+
+# Weekly trend
+st.divider()
+st.subheader("Weekly Order Trend")
+
+weekly = (
+    filtered.groupby(
+        ["week_number", "week_label", "period"],
+        as_index=False,
+    )
+    .agg(orders=("orders", "sum"))
+    .sort_values("week_number")
+)
+
+fig_weekly = px.line(
+    weekly,
+    x="week_label",
+    y="orders",
+    color="period",
+    markers=True,
+    labels={
+        "week_label": "Launch Week",
+        "orders": "Delivered Orders",
+        "period": "Service Period",
+    },
+)
+
+fig_weekly.update_layout(
+    template=plot_template,
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(family="DM Sans", color=plot_font_color),
+    xaxis_title="Launch Week",
+    yaxis_title="Delivered Orders",
+    hovermode="x unified",
+)
+
+if night_mode:
+    fig_weekly.update_xaxes(
+        tickfont=dict(color="#FFFFFF"),
+        title_font=dict(color="#FFFFFF"),
+        showline=True,
+        linecolor="#FFFFFF",
+        tickcolor="#FFFFFF",
+        gridcolor="rgba(255,255,255,0.22)",
+    )
+    fig_weekly.update_yaxes(
+        tickfont=dict(color="#FFFFFF"),
+        title_font=dict(color="#FFFFFF"),
+        showline=True,
+        linecolor="#FFFFFF",
+        tickcolor="#FFFFFF",
+        gridcolor="rgba(255,255,255,0.22)",
+    )
+    fig_weekly.update_layout(
+        legend=dict(font=dict(color="#FFFFFF"), title_font=dict(color="#FFFFFF"))
+    )
+
+st.plotly_chart(fig_weekly, width="stretch")
+
+# City-wise contribution
+st.divider()
+st.subheader("City-wise Contribution Performance")
+
+city_data = (
+    filtered.groupby(["city", "period"], as_index=False)
+    .agg(
+        orders=("orders", "sum"),
+        total_contribution=("total_contribution", "sum"),
+    )
+)
+
+city_data["contribution_per_order"] = (
+    city_data["total_contribution"] / city_data["orders"]
+)
+
+fig_city = px.bar(
+    city_data,
+    x="city",
+    y="contribution_per_order",
+    color="period",
+    barmode="group",
+    text_auto=".2f",
+    labels={
+        "city": "City",
+        "contribution_per_order": "Contribution / Order (₹)",
+        "period": "Service Period",
+    },
+)
+
+fig_city.update_layout(
+    template=plot_template,
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(family="DM Sans", color=plot_font_color),
+)
+fig_city.add_hline(y=0, line_dash="dash", line_color="#94A3B8")
+
+if night_mode:
+    fig_city.update_xaxes(
+        tickfont=dict(color="#FFFFFF"),
+        title_font=dict(color="#FFFFFF"),
+        showline=True,
+        linecolor="#FFFFFF",
+        tickcolor="#FFFFFF",
+        gridcolor="rgba(255,255,255,0.22)",
+    )
+    fig_city.update_yaxes(
+        tickfont=dict(color="#FFFFFF"),
+        title_font=dict(color="#FFFFFF"),
+        showline=True,
+        linecolor="#FFFFFF",
+        tickcolor="#FFFFFF",
+        gridcolor="rgba(255,255,255,0.22)",
+    )
+    fig_city.update_layout(
+        legend=dict(font=dict(color="#FFFFFF"), title_font=dict(color="#FFFFFF"))
+    )
+
+st.plotly_chart(fig_city, width="stretch")
+
+# Aggregated data explorer
+st.divider()
+st.subheader("Aggregated Data Explorer")
+st.caption(
+    "Explore business performance by city, hour band, week, service period "
+    "and experiment group. No individual order records are included."
+)
+
+explorer = filtered.copy()
+
+explorer["contribution_per_order"] = (
+    explorer["total_contribution"] / explorer["orders"]
+)
+
+explorer["on_time_rate"] = (
+    explorer["on_time_orders"] / explorer["orders"] * 100
+)
+
+explorer = explorer[
+    [
+        "city",
+        "hour_band",
+        "week_label",
+        "period",
+        "experiment_group",
+        "orders",
+        "total_gmv",
+        "total_contribution",
+        "contribution_per_order",
+        "on_time_rate",
+    ]
+].rename(
+    columns={
+        "city": "City",
+        "hour_band": "Hour Band",
+        "week_label": "Week",
+        "period": "Service Period",
+        "experiment_group": "Experiment Group",
+        "orders": "Delivered Orders",
+        "total_gmv": "Total GMV",
+        "total_contribution": "Total Contribution",
+        "contribution_per_order": "Contribution / Order",
+        "on_time_rate": "On-Time Rate (%)",
+    }
+)
+
+st.dataframe(
+    explorer.style.format(
+        {
+            "Total GMV": "₹{:,.2f}",
+            "Total Contribution": "₹{:,.2f}",
+            "Contribution / Order": "₹{:,.2f}",
+            "On-Time Rate (%)": "{:.2f}%",
+        }
+    ),
+    width="stretch",
+    hide_index=True,
+)
+
+st.caption(
+    f"Showing {len(explorer):,} aggregated groups | "
+    f"{total_orders:,} delivered orders represented by current filters."
+)
+
+st.divider()
+st.caption(
+    "Zippto Night Owl | Data Analytics Project | "
+    "Contribution margin is calculated after applicable store costs."
+)
+

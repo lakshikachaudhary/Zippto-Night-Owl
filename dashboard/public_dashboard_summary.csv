@@ -1,0 +1,385 @@
+city,hour_band,week_number,week_label,period,experiment_group,orders,total_gmv,total_contribution,on_time_orders
+Bengaluru,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,control,582,338989.53,58074.441,405
+Bengaluru,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,685,402220.48,68699.1766,459
+Bengaluru,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,control,621,369360.51,63327.636,422
+Bengaluru,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,637,377501.37,64795.5268,423
+Bengaluru,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,control,653,384999.43,66091.7142,451
+Bengaluru,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,596,349597.47,59714.4122,394
+Bengaluru,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,control,604,351499.27,59920.832800000004,391
+Bengaluru,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,643,382033.69,65438.7186,434
+Bengaluru,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,control,630,369165.86,63024.2172,412
+Bengaluru,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,654,379164.42,64731.9972,440
+Bengaluru,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,control,681,399194.77,68201.393,452
+Bengaluru,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,651,366725.87,61645.4116,453
+Bengaluru,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,control,624,360784.63,61371.4344,423
+Bengaluru,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,674,399609.15,68463.7392,463
+Bengaluru,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,control,603,341756.28,58127.402,425
+Bengaluru,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,665,380155.88,64745.5338,437
+Bengaluru,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,control,91,50130.66,8402.8108,60
+Bengaluru,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,89,50037.57,8588.3024,58
+Bengaluru,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,control,70,40994.83,6944.6174,50
+Bengaluru,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,88,48541.42,8176.7774,55
+Bengaluru,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,control,93,61015.61,10686.4496,62
+Bengaluru,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,92,57405.62,9963.2836,56
+Bengaluru,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,control,79,47029.82,8061.7188,55
+Bengaluru,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,89,53105.57,9141.6728,60
+Bengaluru,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,control,93,54166.75,9347.8882,69
+Bengaluru,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,96,59870.33,10325.5824,60
+Bengaluru,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,control,83,45017.99,7535.0702,58
+Bengaluru,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,101,62568.52,10952.2878,65
+Bengaluru,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,control,79,44410.55,7474.728,53
+Bengaluru,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,102,59739.73,10365.6728,66
+Bengaluru,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,control,91,51017.65,8570.3606,63
+Bengaluru,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,96,57095.71,9916.8136,60
+Bengaluru,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,control,934,535060.46,91014.1456,597
+Bengaluru,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,924,535058.13,91597.847,607
+Bengaluru,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,control,897,511404.64,87028.7306,591
+Bengaluru,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,942,540825.3,92335.854,650
+Bengaluru,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,control,931,524006.25,88680.5804,624
+Bengaluru,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,906,519950.71,88589.6578,600
+Bengaluru,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,control,960,540048.28,91434.85,633
+Bengaluru,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,990,570705.71,97403.339,643
+Bengaluru,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,control,886,498920.94,84374.7562,600
+Bengaluru,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,951,550023.96,93639.2866,636
+Bengaluru,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,control,909,502720.38,84822.623,642
+Bengaluru,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,944,538862.4,91588.7508,613
+Bengaluru,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,control,921,538456.38,92150.6026,629
+Bengaluru,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,972,541532.74,91637.375,661
+Bengaluru,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,control,857,484054.72,82260.5898,546
+Bengaluru,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,924,534473.38,91228.511,595
+Bengaluru,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,control,868,482046.88,78418.427,558
+Bengaluru,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,860,483385.38,79540.0826,557
+Bengaluru,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,control,842,475047.31,77878.32860000001,584
+Bengaluru,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,860,501295.68,82988.8862,557
+Bengaluru,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,control,782,448225.39,73736.6294,519
+Bengaluru,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,892,515712.43,85181.5964,599
+Bengaluru,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,control,828,463924.11,75899.4022,522
+Bengaluru,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,886,506124.0,83481.089,582
+Bengaluru,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,control,785,443367.45,72624.134,509
+Bengaluru,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,841,495790.27999999997,82267.621,550
+Bengaluru,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,control,795,460266.07,75995.815,513
+Bengaluru,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,835,479428.49,79151.2358,522
+Bengaluru,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,control,785,457458.78,76075.4066,535
+Bengaluru,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,832,478489.99,79057.1408,539
+Bengaluru,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,control,820,474642.69,78737.2372,555
+Bengaluru,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,850,489603.14,80801.6724,556
+Bengaluru,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,control,522,288469.72,48647.7466,348
+Bengaluru,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,540,313002.09,53546.7852,352
+Bengaluru,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,control,549,313868.13,53439.7758,381
+Bengaluru,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,584,341068.58,58413.8408,399
+Bengaluru,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,control,522,296217.89,50321.1238,355
+Bengaluru,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,572,326945.01,55724.385200000004,374
+Bengaluru,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,control,529,290504.67,48893.0636,346
+Bengaluru,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,554,323236.84,55316.0944,356
+Bengaluru,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,control,513,298639.81,51106.6528,357
+Bengaluru,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,594,350429.36,59999.0688,392
+Bengaluru,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,control,550,310704.73,52794.3856,353
+Bengaluru,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,574,333900.57,57011.373400000004,373
+Bengaluru,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,control,512,284816.0,47990.6304,356
+Bengaluru,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,617,344452.35,58075.8504,403
+Bengaluru,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,control,573,327333.4,55803.576,388
+Bengaluru,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,530,302893.91,51561.183600000004,359
+Bengaluru,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,control,608,292926.93,10311.407416102484,482
+Bengaluru,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,free_delivery,779,373867.71,-6432.934616102482,629
+Bengaluru,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,control,579,279420.6,8411.94175484785,475
+Bengaluru,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,free_delivery,723,352552.67,-7088.893954847852,575
+Bengaluru,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,control,617,293167.47,8034.133391241396,493
+Bengaluru,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,free_delivery,699,336213.0,-7187.370591241395,568
+Bengaluru,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,control,553,265585.5,5613.44822466472,456
+Bengaluru,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,free_delivery,668,324672.86,-8722.627624664721,532
+Bengaluru,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,control,601,277095.24,4213.045237323534,485
+Bengaluru,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,free_delivery,629,293471.94,-10705.579437323533,510
+Bengaluru,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,control,571,266307.98,4740.396889534688,431
+Bengaluru,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,free_delivery,646,313426.3,-9012.143689534689,532
+Bengaluru,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,control,568,262939.92,2186.6108005834717,458
+Bengaluru,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,free_delivery,606,283177.4,-11361.511600583472,477
+Bengaluru,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,control,634,303390.34,6564.749822113313,499
+Bengaluru,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,free_delivery,589,288410.39,-7380.394822113312,480
+Gurugram,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,control,344,203688.63999999998,35031.7736,224
+Gurugram,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,347,196120.8,33204.4018,237
+Gurugram,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,control,342,201219.34,34522.019,234
+Gurugram,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,333,192892.92,32886.1928,222
+Gurugram,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,control,313,183912.74,31483.6018,210
+Gurugram,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,369,213447.72,36423.5804,230
+Gurugram,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,control,335,191864.53,32577.6794,238
+Gurugram,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,369,208516.67,35356.2922,251
+Gurugram,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,control,353,205543.25,35050.5096,240
+Gurugram,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,326,185260.93,31471.8376,223
+Gurugram,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,control,353,201088.59,34108.3948,234
+Gurugram,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,362,217486.3,37507.7674,250
+Gurugram,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,control,332,198043.74,34128.8038,219
+Gurugram,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,334,200420.9,34525.76,232
+Gurugram,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,control,323,178078.82,29925.0738,212
+Gurugram,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,344,198958.04,33976.372,242
+Gurugram,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,control,48,27132.98,4610.7672,30
+Gurugram,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,50,31091.14,5431.0254,37
+Gurugram,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,control,49,27897.08,4651.381,32
+Gurugram,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,45,28993.31,5060.3494,28
+Gurugram,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,control,47,24355.2,3996.6926,27
+Gurugram,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,40,25699.11,4463.2604,21
+Gurugram,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,control,43,23286.46,3957.8334,25
+Gurugram,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,55,28995.77,4761.7174,34
+Gurugram,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,control,48,25738.97,4317.1442,33
+Gurugram,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,39,20249.29,3354.7996,26
+Gurugram,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,control,61,37280.07,6452.9364,37
+Gurugram,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,58,33120.24,5552.5458,38
+Gurugram,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,control,41,22317.77,3698.3024,26
+Gurugram,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,57,30484.36,5099.1636,39
+Gurugram,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,control,55,30336.77,5169.7228,36
+Gurugram,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,53,29632.34,5027.4166000000005,37
+Gurugram,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,control,478,282666.22,48589.4004,331
+Gurugram,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,479,269803.03,45664.1062,322
+Gurugram,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,control,495,275103.06,46502.1788,339
+Gurugram,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,497,288540.67,49199.243800000004,339
+Gurugram,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,control,509,291922.86,49673.7306,353
+Gurugram,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,495,280639.37,47647.4856,308
+Gurugram,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,control,497,287384.76,48866.166,321
+Gurugram,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,478,278928.55,47479.6346,311
+Gurugram,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,control,493,280765.42,47532.5562,328
+Gurugram,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,532,298880.93,50335.9632,339
+Gurugram,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,control,497,290593.2,49786.778,324
+Gurugram,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,478,266925.03,45213.5972,310
+Gurugram,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,control,487,292227.88,50557.805,317
+Gurugram,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,505,294038.87,49928.0676,336
+Gurugram,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,control,500,300033.46,51638.871,317
+Gurugram,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,495,289723.74,49350.0722,330
+Gurugram,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,control,450,263175.33,43707.9568,289
+Gurugram,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,432,248500.49,41074.991,288
+Gurugram,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,control,443,254831.15,41900.6992,279
+Gurugram,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,417,245057.78,40777.8426,271
+Gurugram,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,control,438,252468.13,41414.2902,296
+Gurugram,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,454,260115.92,43024.6536,295
+Gurugram,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,control,444,256363.83,42371.3092,310
+Gurugram,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,441,250363.86,40999.275,298
+Gurugram,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,control,453,253531.04,41694.515400000004,315
+Gurugram,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,431,254295.36,42423.6642,283
+Gurugram,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,control,420,244196.22,40340.1378,267
+Gurugram,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,444,246922.61,40482.8554,301
+Gurugram,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,control,435,253712.07,42202.7906,294
+Gurugram,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,411,241239.84,40080.6798,272
+Gurugram,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,control,445,253281.85,41665.2976,303
+Gurugram,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,405,241435.24,40346.207,273
+Gurugram,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,control,299,169776.03,28624.4566,184
+Gurugram,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,306,175637.24,30056.8496,196
+Gurugram,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,control,287,167910.35,28981.77,192
+Gurugram,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,279,160213.84,27300.7598,171
+Gurugram,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,control,297,170534.43,29072.9076,200
+Gurugram,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,308,173597.81,29424.6502,186
+Gurugram,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,control,274,158225.82,26834.7644,184
+Gurugram,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,246,151388.85,26200.4936,161
+Gurugram,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,control,276,156189.48,26340.6546,172
+Gurugram,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,270,153746.61,26039.7212,178
+Gurugram,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,control,323,181368.48,30742.816,207
+Gurugram,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,287,167468.41,28460.4712,191
+Gurugram,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,control,282,166917.73,28793.2298,192
+Gurugram,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,305,175859.47,29896.9364,198
+Gurugram,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,control,298,165731.23,27990.3026,194
+Gurugram,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,287,176660.02,30783.4006,192
+Gurugram,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,control,251,113712.67,-10608.306649550199,208
+Gurugram,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,free_delivery,391,185222.34,-24979.0525504498,335
+Gurugram,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,control,301,144862.27,-9215.956670459338,233
+Gurugram,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,free_delivery,386,187507.81,-20714.44052954066,304
+Gurugram,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,control,324,154657.31,-9720.144861152077,261
+Gurugram,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,free_delivery,362,172159.13,-20857.76713884792,287
+Gurugram,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,control,315,145508.85,-12297.231039682561,249
+Gurugram,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,free_delivery,342,155207.94,-22394.466560317436,269
+Gurugram,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,control,273,129259.32,-10961.412617778484,213
+Gurugram,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,free_delivery,359,172907.74,-22872.532182221516,290
+Gurugram,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,control,314,142279.58,-12778.755337009909,248
+Gurugram,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,free_delivery,340,162038.93,-20954.62946299009,267
+Gurugram,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,control,304,147426.49,-10090.285363167775,244
+Gurugram,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,free_delivery,358,167350.42,-22071.146636832225,290
+Gurugram,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,control,303,144485.92,-12907.630919112833,241
+Gurugram,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,free_delivery,316,145031.84,-21956.193280887168,248
+Hyderabad,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,control,349,203109.42,34578.202,233
+Hyderabad,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,335,200937.35,34573.9836,233
+Hyderabad,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,control,379,223977.93,38568.0198,252
+Hyderabad,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,360,203626.54,34738.7602,226
+Hyderabad,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,control,354,197357.97,33138.6674,248
+Hyderabad,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,320,178160.96,30295.8652,209
+Hyderabad,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,control,357,199836.76,33687.3572,224
+Hyderabad,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,329,189082.32,32189.2256,223
+Hyderabad,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,control,335,193148.59,33153.569,227
+Hyderabad,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,339,194294.36000000002,33015.2512,224
+Hyderabad,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,control,333,193525.55,32764.2512,210
+Hyderabad,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,300,168519.8,28613.19,196
+Hyderabad,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,control,333,191778.95,32661.0602,213
+Hyderabad,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,326,196564.29,34025.4084,221
+Hyderabad,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,control,355,211374.96,36379.282400000004,231
+Hyderabad,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,331,181205.63999999998,30493.533,225
+Hyderabad,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,control,45,25201.8,4290.3758,30
+Hyderabad,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,47,24138.31,3912.3974,26
+Hyderabad,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,control,59,38398.020000000004,6745.447,40
+Hyderabad,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,47,28531.79,4992.5402,29
+Hyderabad,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,control,60,35137.49,5969.3988,41
+Hyderabad,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,43,27669.12,4908.812,25
+Hyderabad,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,control,56,32199.91,5495.5402,39
+Hyderabad,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,46,23662.61,3864.3432000000003,28
+Hyderabad,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,control,51,31274.5,5381.5426,36
+Hyderabad,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,43,31603.66,5726.4156,30
+Hyderabad,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,control,56,29527.66,4905.8104,42
+Hyderabad,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,46,27923.88,4853.5446,38
+Hyderabad,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,control,39,21714.04,3654.664,25
+Hyderabad,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,42,22703.38,3843.205,23
+Hyderabad,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,control,51,29155.52,4950.292,40
+Hyderabad,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,37,19550.0,3227.2488,20
+Hyderabad,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,control,477,279929.36,47905.599,318
+Hyderabad,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,487,283677.28,48563.4236,324
+Hyderabad,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,control,474,261157.04,43815.7562,335
+Hyderabad,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,451,259804.03,44017.7254,299
+Hyderabad,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,control,505,276108.15,46393.5366,325
+Hyderabad,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,497,286036.09,48674.8694,331
+Hyderabad,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,control,510,294955.52,50291.5782,351
+Hyderabad,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,485,274217.46,46550.728,346
+Hyderabad,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,control,505,282402.69,47904.811200000004,348
+Hyderabad,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,476,285400.82,49123.5656,325
+Hyderabad,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,control,477,273095.66,46347.6954,316
+Hyderabad,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,476,283876.97,48642.9184,324
+Hyderabad,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,control,479,277345.16,47386.8096,315
+Hyderabad,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,498,285745.44,48792.8308,323
+Hyderabad,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,control,504,294770.89,50221.3082,331
+Hyderabad,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,448,258394.39,43925.782,279
+Hyderabad,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,control,432,249714.87,41339.7042,291
+Hyderabad,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,438,260477.0,43386.89,297
+Hyderabad,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,control,450,252122.81,41462.3988,305
+Hyderabad,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,430,242918.09,39865.0032,294
+Hyderabad,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,control,415,242979.96,40141.9698,278
+Hyderabad,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,424,247016.02,41072.2416,289
+Hyderabad,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,control,426,248570.87,41192.7948,289
+Hyderabad,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,404,233536.36000000002,38391.6292,271
+Hyderabad,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,control,436,246408.22,40485.8338,305
+Hyderabad,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,430,246844.72,40767.6782,293
+Hyderabad,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,control,457,268077.7,44860.9464,289
+Hyderabad,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,428,243615.3,40167.5262,284
+Hyderabad,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,control,419,244761.84,40666.7838,271
+Hyderabad,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,416,250654.22,42028.9226,286
+Hyderabad,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,control,448,258429.1,42593.524,295
+Hyderabad,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,421,241400.04,39576.6146,284
+Hyderabad,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,control,287,160825.0,27267.695,205
+Hyderabad,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,302,177072.4,30187.2848,200
+Hyderabad,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,control,301,173825.48,29607.539,191
+Hyderabad,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,320,189710.76,32692.4616,211
+Hyderabad,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,control,324,183741.73,31131.725,218
+Hyderabad,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,291,171732.49,29326.4996,189
+Hyderabad,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,control,292,165163.77,27926.670000000002,197
+Hyderabad,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,309,174107.41,29500.4266,206
+Hyderabad,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,control,275,149270.17,25047.022,181
+Hyderabad,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,258,141017.77,23632.0878,167
+Hyderabad,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,control,287,168679.98,28740.3266,195
+Hyderabad,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,277,149570.3,24963.7314,185
+Hyderabad,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,control,293,170252.46,29181.0722,191
+Hyderabad,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,310,169855.91,28553.2624,222
+Hyderabad,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,control,333,184907.49,31187.7928,220
+Hyderabad,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,296,173720.75,29746.8076,195
+Hyderabad,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,control,305,138066.7,-10170.616045123506,242
+Hyderabad,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,free_delivery,392,184660.94,-22643.877754876492,320
+Hyderabad,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,control,288,143899.08,-9097.139604530184,236
+Hyderabad,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,free_delivery,361,172278.78,-22149.011595469812,281
+Hyderabad,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,control,313,148771.94,-11216.827957361606,254
+Hyderabad,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,free_delivery,343,160003.64,-21877.152242638393,270
+Hyderabad,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,control,285,137659.55,-12412.228952764262,230
+Hyderabad,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,free_delivery,323,150330.48,-22490.483447235736,261
+Hyderabad,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,control,310,152381.92,-12075.693772455199,244
+Hyderabad,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,free_delivery,304,149823.79,-19546.4882275448,241
+Hyderabad,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,control,307,147721.82,-11850.826994285255,268
+Hyderabad,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,free_delivery,322,158644.58,-19771.530405714744,256
+Hyderabad,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,control,311,148279.26,-12242.976116878275,248
+Hyderabad,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,free_delivery,312,147925.41,-21157.957483121725,240
+Hyderabad,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,control,287,140036.08,-12934.178395751667,229
+Hyderabad,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,free_delivery,298,139744.83,-22259.185404248332,233
+Mumbai,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,control,578,335672.49,57523.8706,401
+Mumbai,Afternoon (12-15),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,604,347560.53,59190.4394,415
+Mumbai,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,control,574,327866.28,55818.7754,380
+Mumbai,Afternoon (12-15),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,585,324516.07,54667.3372,374
+Mumbai,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,control,579,332788.61,56533.8922,388
+Mumbai,Afternoon (12-15),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,588,338978.26,57841.7952,412
+Mumbai,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,control,602,347672.53,59402.3024,407
+Mumbai,Afternoon (12-15),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,635,371162.75,63709.620800000004,437
+Mumbai,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,control,569,331049.32,56666.29,382
+Mumbai,Afternoon (12-15),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,560,327904.27,56125.474200000004,376
+Mumbai,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,control,596,347752.48,59229.3672,398
+Mumbai,Afternoon (12-15),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,583,344411.14,59128.6278,408
+Mumbai,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,control,549,317050.26,54164.7902,353
+Mumbai,Afternoon (12-15),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,572,329897.43,56410.272600000004,401
+Mumbai,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,control,589,342244.82,58248.0666,402
+Mumbai,Afternoon (12-15),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,624,354259.46,60104.032,421
+Mumbai,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,control,82,43060.19,7255.829,58
+Mumbai,Early morning (04-07),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,81,48223.8,8338.2602,53
+Mumbai,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,control,78,46503.34,7895.529,50
+Mumbai,Early morning (04-07),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,88,48205.31,8077.3484,62
+Mumbai,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,control,70,36480.51,6044.6722,49
+Mumbai,Early morning (04-07),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,97,54433.86,9256.019,57
+Mumbai,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,control,84,49389.89,8499.7918,60
+Mumbai,Early morning (04-07),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,86,50131.89,8518.535,57
+Mumbai,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,control,95,51596.55,8740.529,70
+Mumbai,Early morning (04-07),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,78,45912.69,7689.6464000000005,54
+Mumbai,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,control,81,49438.07,8577.0856,57
+Mumbai,Early morning (04-07),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,84,45769.82,7635.0224,61
+Mumbai,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,control,85,51004.92,8805.8246,51
+Mumbai,Early morning (04-07),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,79,44722.76,7664.2426000000005,54
+Mumbai,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,control,79,45540.66,7833.0684,50
+Mumbai,Early morning (04-07),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,93,51496.63,8554.497800000001,62
+Mumbai,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,control,834,484284.8,82524.34820000001,557
+Mumbai,Evening (16-19),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,850,500502.27,85880.9764,558
+Mumbai,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,control,851,492388.57,83817.167,551
+Mumbai,Evening (16-19),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,908,520744.38,88503.8064,590
+Mumbai,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,control,865,493560.87,83830.7002,552
+Mumbai,Evening (16-19),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,863,485311.69,82070.481,582
+Mumbai,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,control,815,463239.75,78999.0692,519
+Mumbai,Evening (16-19),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,817,482247.55,82736.5538,550
+Mumbai,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,control,779,450616.75,77011.553,520
+Mumbai,Evening (16-19),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,844,469738.95,79152.8618,555
+Mumbai,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,control,830,465978.2,78770.0762,587
+Mumbai,Evening (16-19),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,868,486319.49,82011.3144,596
+Mumbai,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,control,847,481963.52,82219.3944,539
+Mumbai,Evening (16-19),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,837,478204.91,81688.9102,558
+Mumbai,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,control,822,476802.3,81218.0986,550
+Mumbai,Evening (16-19),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,815,460542.43,78067.0634,542
+Mumbai,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,control,744,424398.8,70250.4212,482
+Mumbai,Late evening (20-23),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,739,430334.24,71410.7514,497
+Mumbai,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,control,776,446174.91,73789.8108,519
+Mumbai,Late evening (20-23),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,734,418481.08,68944.0008,491
+Mumbai,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,control,757,435125.3,71768.393,511
+Mumbai,Late evening (20-23),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,787,449584.43,73803.7286,518
+Mumbai,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,control,746,431598.05,71773.6128,490
+Mumbai,Late evening (20-23),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,752,436938.51,72513.5082,526
+Mumbai,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,control,711,409651.89,67633.11260000001,483
+Mumbai,Late evening (20-23),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,824,470104.63,77678.4784,529
+Mumbai,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,control,749,433492.16,71428.349,521
+Mumbai,Late evening (20-23),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,794,459670.09,76056.1788,543
+Mumbai,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,control,746,434460.44,72230.404,494
+Mumbai,Late evening (20-23),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,814,473457.85,78512.3662,547
+Mumbai,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,control,714,417841.53,69172.3576,461
+Mumbai,Late evening (20-23),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,792,462351.85,76383.9394,492
+Mumbai,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,control,497,288623.06,49090.1172,339
+Mumbai,Morning (08-11),1,Week 1 (28 Sep - 04 Oct),Day,free_delivery,472,279566.53,47741.5536,318
+Mumbai,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,control,512,295397.29,50314.5718,341
+Mumbai,Morning (08-11),2,Week 2 (05 Oct - 11 Oct),Day,free_delivery,489,274810.03,46476.2564,339
+Mumbai,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,control,513,302016.51,51936.1892,344
+Mumbai,Morning (08-11),3,Week 3 (12 Oct - 18 Oct),Day,free_delivery,516,296597.62,50404.1894,353
+Mumbai,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,control,484,278855.91,47474.457800000004,317
+Mumbai,Morning (08-11),4,Week 4 (19 Oct - 25 Oct),Day,free_delivery,518,304366.35,52244.3082,341
+Mumbai,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,control,497,289473.98,49258.5008,337
+Mumbai,Morning (08-11),5,Week 5 (26 Oct - 01 Nov),Day,free_delivery,515,285354.65,48042.3754,335
+Mumbai,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,control,495,276330.69,46577.6212,338
+Mumbai,Morning (08-11),6,Week 6 (02 Nov - 08 Nov),Day,free_delivery,534,302914.07,51334.3862,357
+Mumbai,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,control,476,270697.77999999997,46118.634,300
+Mumbai,Morning (08-11),7,Week 7 (09 Nov - 15 Nov),Day,free_delivery,514,299839.71,51451.0052,339
+Mumbai,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,control,490,277633.05,47119.9166,341
+Mumbai,Morning (08-11),8,Week 8 (16 Nov - 22 Nov),Day,free_delivery,480,275222.34,46980.539600000004,325
+Mumbai,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,control,495,224220.26,2292.3393714131976,384
+Mumbai,Night (00-03),1,Week 1 (28 Sep - 04 Oct),Night,free_delivery,725,337772.31,-12576.362171413197,587
+Mumbai,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,control,481,226449.98,1730.9884652173853,391
+Mumbai,Night (00-03),2,Week 2 (05 Oct - 11 Oct),Night,free_delivery,647,303561.52,-13784.634265217383,519
+Mumbai,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,control,525,248519.82,2270.9234848277183,426
+Mumbai,Night (00-03),3,Week 3 (12 Oct - 18 Oct),Night,free_delivery,608,282914.48,-13064.847684827717,486
+Mumbai,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,control,499,231127.36,23.128668529397004,406
+Mumbai,Night (00-03),4,Week 4 (19 Oct - 25 Oct),Night,free_delivery,575,276593.72,-12127.310668529395,460
+Mumbai,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,control,491,236208.11000000002,1423.6347438087626,391
+Mumbai,Night (00-03),5,Week 5 (26 Oct - 01 Nov),Night,free_delivery,571,271689.4,-13404.22874380876,476
+Mumbai,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,control,511,255784.39,5294.598452929922,421
+Mumbai,Night (00-03),6,Week 6 (02 Nov - 08 Nov),Night,free_delivery,626,291575.96,-13510.43225292992,505
+Mumbai,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,control,528,251672.27,2216.27148149471,427
+Mumbai,Night (00-03),7,Week 7 (09 Nov - 15 Nov),Night,free_delivery,580,277954.53,-11658.625081494709,467
+Mumbai,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,control,537,254736.12,2261.1084741178565,433
+Mumbai,Night (00-03),8,Week 8 (16 Nov - 22 Nov),Night,free_delivery,574,272900.42,-11808.132874117855,465
