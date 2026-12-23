@@ -5,7 +5,7 @@
 
 Zippto Night Owl is a data analytics project that evaluates the business performance of a grocery delivery service operating during the night (12:00 AM–4:00 AM IST).
 
-The analysis uses 16 weeks of order data to assess data quality, night delivery demand, city-level profitability, unit economics, and the impact of a free-delivery experiment.
+The source dataset covers 16 weeks of order history. Night-service analysis focuses on the eight-week post-launch period from 28 September to 22 November 2026, assessing demand, city-level profitability, unit economics, and the impact of a free-delivery experiment.
 
 ## Business Objectives
 
