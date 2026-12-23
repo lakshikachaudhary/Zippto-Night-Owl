@@ -182,7 +182,14 @@ st.subheader("Night Service Performance & Business Analytics")
 
 st.caption(
     "Business performance dashboard | "
-    "Launch period: 28 September – 22 November 2026"
+    "Launch period: 28 September – 22 November 2026 | "
+    "Delivered orders only"
+)
+
+st.caption(
+    "Contribution margin = net revenue (22% of GMV after "
+    "discounts + delivery fee) minus rider and packaging costs "
+    "and allocated night-store costs."
 )
 
 st.divider()
@@ -369,7 +376,7 @@ col4.metric(
 )
 
 col5.metric(
-    "Repeat Customer Rate",
+    "Repeat Rate (Selected Period)",
     f"{repeat_rate:.2f}%"
 )
 
@@ -379,6 +386,11 @@ col6.metric(
     f"{on_time_rate:.2f}%"
 )
 
+st.caption(
+    "Repeat rate = customers with 2 or more delivered orders "
+    "in the selected data divided by customers with at least "
+    "1 delivered order in the selected data."
+)
 
 # --------------------------------------------------
 # KEY BUSINESS INSIGHTS
