@@ -24,6 +24,10 @@ night_mode = st.sidebar.toggle("Night mode", value=False)
 if night_mode:
     page_bg = "#080D1B"
     panel_bg = "#142039"
+    sidebar_bg = "#142039"
+    select_bg = "#142039"
+    option_bg = "#142039"
+    option_hover_bg = "#25365A"
     text_color = "#F1F5FF"
     muted_color = "#FFFFFF"
     border_color = "rgba(148, 163, 184, 0.20)"
@@ -32,15 +36,19 @@ if night_mode:
     plot_font_color = "#FFFFFF"
     gradient = "radial-gradient(ellipse at 10% 0%, rgba(91,76,190,.16), transparent 35%), #080D1B"
 else:
-    page_bg = "#F4F6FC"
+    page_bg = "#EAF1F8"
     panel_bg = "#FFFFFF"
-    text_color = "#17213A"
-    muted_color = "#64748B"
-    border_color = "rgba(71, 85, 105, 0.16)"
-    accent_color = "#6655D9"
+    sidebar_bg = "#CBD9E8"
+    select_bg = "#F5F8FC"
+    option_bg = "#F5F8FC"
+    option_hover_bg = "#D8E5F3"
+    text_color = "#172B45"
+    muted_color = "#536579"
+    border_color = "rgba(65, 94, 130, 0.20)"
+    accent_color = "#355C85"
     plot_template = "plotly_white"
-    plot_font_color = "#334155"
-    gradient = "radial-gradient(ellipse at 10% 0%, rgba(139,124,246,.10), transparent 35%), #F4F6FC"
+    plot_font_color = "#334B68"
+    gradient = "radial-gradient(ellipse at 10% 0%, rgba(116,157,204,.18), transparent 42%), #EAF1F8"
 
 theme_css = f"""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
@@ -62,7 +70,7 @@ theme_css = f"""
 }}
 
 [data-testid="stSidebar"] {{
-    background: {panel_bg};
+    background: {sidebar_bg};
     border-right: 1px solid {border_color};
 }}
 
@@ -131,7 +139,7 @@ p, label, .stMarkdown {{
 
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {{
-    background: {panel_bg};
+    background: {select_bg};
     border: 1px solid {border_color};
     border-radius: 10px;
 }}
@@ -230,7 +238,12 @@ theme_css += f"""
 [role="listbox"] *,
 [role="option"] {{
     color: {text_color} !important;
-    background-color: {panel_bg} !important;
+    background-color: {option_bg} !important;
+}}
+
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {{
+    background-color: {option_hover_bg} !important;
 }}
 
 /* Sidebar labels and text */
@@ -268,6 +281,34 @@ theme_css += f"""
 /* Table surrounding text */
 [data-testid="stDataFrame"] {{
     border-color: {border_color} !important;
+}}
+
+/* CSV download button */
+[data-testid="stDownloadButton"] button {{
+    background-color: {"#294F78" if night_mode else "#E3EDF8"} !important;
+    border: 1px solid {"#456B94" if night_mode else "#C5D7EA"} !important;
+    color: {"#FFFFFF" if night_mode else "#294F78"} !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+}}
+
+[data-testid="stDownloadButton"] button *,
+[data-testid="stDownloadButton"] button p,
+[data-testid="stDownloadButton"] button span {{
+    color: {"#FFFFFF" if night_mode else "#294F78"} !important;
+    opacity: 1 !important;
+}}
+
+[data-testid="stDownloadButton"] button:hover {{
+    background-color: {"#355F8C" if night_mode else "#D2E2F2"} !important;
+    border-color: {"#7298C2" if night_mode else "#91AECF"} !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 85, 217, 0.16);
+}}
+
+[data-testid="stDownloadButton"] button:active {{
+    transform: translateY(0);
+    box-shadow: none;
 }}
 
 /* Toggle label */
@@ -507,6 +548,71 @@ st.dataframe(
     hide_index=True,
 )
 
+# Day vs Night contribution comparison
+st.divider()
+st.subheader("Day vs Night Contribution Comparison")
+st.caption(
+    "Compare contribution margin per delivered order between Day and Night."
+)
+
+if not period_data.empty:
+    fig_period = px.bar(
+        period_data,
+        x="period",
+        y="contribution_per_order",
+        color="period",
+        text_auto=".2f",
+        color_discrete_map={
+            "Day": "#0F766E",
+            "Night": "#F97316",
+        },
+        labels={
+            "period": "Service Period",
+            "contribution_per_order": "Contribution / Order (?)",
+        },
+    )
+
+    fig_period.add_hline(
+        y=0,
+        line_dash="dash",
+        line_color="#94A3B8",
+    )
+
+    fig_period.update_layout(
+        template=plot_template,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="DM Sans", color=plot_font_color),
+    )
+
+    if night_mode:
+        fig_period.update_xaxes(
+            tickfont=dict(color="#FFFFFF"),
+            title_font=dict(color="#FFFFFF"),
+            showline=True,
+            linecolor="#FFFFFF",
+            tickcolor="#FFFFFF",
+            gridcolor="rgba(255,255,255,0.22)",
+        )
+        fig_period.update_yaxes(
+            tickfont=dict(color="#FFFFFF"),
+            title_font=dict(color="#FFFFFF"),
+            showline=True,
+            linecolor="#FFFFFF",
+            tickcolor="#FFFFFF",
+            gridcolor="rgba(255,255,255,0.22)",
+        )
+        fig_period.update_layout(
+            legend=dict(
+                font=dict(color="#FFFFFF"),
+                title_font=dict(color="#FFFFFF"),
+            )
+        )
+
+    st.plotly_chart(fig_period, width="stretch")
+else:
+    st.info("No data available for the selected filters.")
+
 # Weekly trend
 st.divider()
 st.subheader("Weekly Order Trend")
@@ -684,6 +790,13 @@ st.dataframe(
     ),
     width="stretch",
     hide_index=True,
+)
+
+st.download_button(
+    label="Download Aggregated Data (CSV)",
+    data=explorer.to_csv(index=False).encode("utf-8-sig"),
+    file_name="zippto_filtered_aggregated_data.csv",
+    mime="text/csv",
 )
 
 st.caption(
