@@ -499,6 +499,58 @@ period_data["on_time_rate"] = (
 day = period_data[period_data["period"] == "Day"]
 night = period_data[period_data["period"] == "Night"]
 
+
+# Executive Summary
+st.divider()
+st.subheader("Executive Summary")
+
+if not day.empty and not night.empty:
+    day_row = day.iloc[0]
+    night_row = night.iloc[0]
+
+    day_margin = day_row["contribution_per_order"]
+    night_margin = night_row["contribution_per_order"]
+
+    margin_difference = night_margin - day_margin
+
+    if night_margin < 0:
+        recommendation = (
+            "Night service is generating negative contribution per order. "
+            "Prioritize improving its unit economics before considering expansion."
+        )
+    elif night_margin < day_margin:
+        recommendation = (
+            "Night service is contribution-positive but performs below Day. "
+            "Investigate the gap before expanding operations."
+        )
+    else:
+        recommendation = (
+            "Night service contribution per order is at least as high as Day "
+            "in the selected data. Validate consistency across cities and weeks."
+        )
+
+    st.markdown(
+        f"""
+        **Business question:** Is night delivery performing as well as day
+        delivery financially?
+
+        **Current finding:** Night contribution per delivered order is
+        **{money(night_margin)}**, compared with **{money(day_margin)}**
+        during the day.
+
+        **Contribution gap (Night minus Day):**
+        **{money(margin_difference)} per order.**
+
+        **Business recommendation:** {recommendation}
+        """
+    )
+else:
+    st.info(
+        "Select both Day and Night data to see a direct comparison. "
+        "The current filters contain only one service period."
+    )
+
+
 if not day.empty and not night.empty:
     day_row = day.iloc[0]
     night_row = night.iloc[0]
@@ -613,6 +665,113 @@ if not period_data.empty:
 else:
     st.info("No data available for the selected filters.")
 
+
+# A/B Experiment Analysis
+st.divider()
+st.subheader("Free Delivery Experiment Analysis")
+
+st.caption(
+    "Customer-level experiment results covering all 42,000 assigned users, "
+    "including customers who placed zero night orders. "
+    "These results are independent of the dashboard filters."
+)
+
+st.markdown(
+    "**Business question:** Did free delivery increase night-order activity "
+    "while maintaining contribution margin?"
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric(
+        "Night Orders / User",
+        "0.7467",
+        "+14.86% vs Control"
+    )
+    st.caption("Control: 0.6501")
+
+with col2:
+    st.metric(
+        "Night Conversion",
+        "21.53%",
+        "+0.35 percentage points"
+    )
+    st.caption("Control: 21.18% | Not statistically significant")
+
+with col3:
+    st.metric(
+        "Contribution / User",
+        "₹-24.58",
+        "₹-19.17 vs Control"
+    )
+    st.caption("Control: ₹-5.41")
+
+with col4:
+    st.metric(
+        "Average Order Value",
+        "₹475.54",
+        "+₹1.00 vs Control"
+    )
+    st.caption("Control: ₹474.54 | No demonstrated improvement")
+
+st.markdown("#### Statistical Evidence")
+
+experiment_evidence = pd.DataFrame(
+    [
+        {
+            "Metric": "Night orders per assigned user",
+            "Result": "+14.86% lift",
+            "95% Confidence Interval": "0.0680 to 0.1249",
+            "P-value": "1.66 × 10⁻¹⁰",
+            "Conclusion": "Statistically significant",
+        },
+        {
+            "Metric": "Night conversion",
+            "Result": "+0.35 percentage points",
+            "95% Confidence Interval": "-0.41 to +1.14 pp",
+            "P-value": "0.3773",
+            "Conclusion": "Not statistically significant",
+        },
+        {
+            "Metric": "Contribution per assigned user",
+            "Result": "₹-19.17 difference",
+            "95% Confidence Interval": "₹-20.51 to ₹-17.89",
+            "P-value": "4.88 × 10⁻¹⁴",
+            "Conclusion": "Lower in free-delivery group",
+        },
+    ]
+)
+
+st.dataframe(
+    experiment_evidence,
+    hide_index=True,
+    width="stretch",
+)
+
+st.markdown("#### Business Interpretation")
+
+st.warning(
+    "Free delivery increased night-order frequency, but the free-delivery "
+    "group generated ₹19.17 lower contribution per assigned user. "
+    "Higher order frequency did not translate into better contribution economics."
+)
+
+st.markdown(
+    """
+    **Recommendation:** Do not introduce blanket free delivery for night
+    service based on order growth alone. Evaluate targeted promotions using
+    customer-level contribution margin and monitor whether the frequency
+    improvement is sustained.
+
+    **Statistical note:** A p-value below 0.05 is commonly treated as
+    statistically significant. Conversion did not meet this threshold.
+    The AOV confidence interval also crosses zero, so its observed difference
+    should not be treated as a demonstrated improvement.
+    """
+)
+
+
 # Weekly trend
 st.divider()
 st.subheader("Weekly Order Trend")
@@ -688,6 +847,122 @@ city_data["contribution_per_order"] = (
     city_data["total_contribution"] / city_data["orders"]
 )
 
+# Dynamic Business Insights
+st.divider()
+st.subheader("Dynamic Business Insights")
+
+if city_data.empty:
+    st.info("No city-level data available for the selected filters.")
+
+else:
+    for service_period in ["Day", "Night"]:
+
+        period_cities = city_data[
+            city_data["period"] == service_period
+        ].copy()
+
+        if period_cities.empty:
+            continue
+
+        st.markdown(f"**{service_period} Service**")
+
+        if len(period_cities) == 1:
+            city = period_cities.iloc[0]
+
+            st.markdown(
+                f"- **{city['city']}** is the only city in the "
+                f"current selection, with contribution per order of "
+                f"**{money(city['contribution_per_order'])}**."
+            )
+
+        else:
+            best_city = period_cities.loc[
+                period_cities["contribution_per_order"].idxmax()
+            ]
+
+            lowest_city = period_cities.loc[
+                period_cities["contribution_per_order"].idxmin()
+            ]
+
+            st.markdown(
+                f"- **Highest contribution per order:** "
+                f"{best_city['city']} "
+                f"({money(best_city['contribution_per_order'])})."
+            )
+
+            st.markdown(
+                f"- **Lowest contribution per order:** "
+                f"{lowest_city['city']} "
+                f"({money(lowest_city['contribution_per_order'])})."
+            )
+
+        st.caption(
+            "Insights are based on the currently selected filters "
+            "and aggregated delivered-order data."
+        )
+
+# City Profitability Ranking
+st.divider()
+st.subheader("City Profitability Ranking")
+
+ranking_data = city_data.copy()
+
+# Rank cities separately for Day and Night
+ranking_data["Rank"] = (
+    ranking_data.groupby("period")["contribution_per_order"]
+    .rank(method="dense", ascending=False)
+    .astype(int)
+)
+
+# Identify profitability status
+ranking_data["Profitability Status"] = ranking_data[
+    "contribution_per_order"
+].apply(
+    lambda value: (
+        "Positive" if value > 0
+        else "Break-even" if value == 0
+        else "Negative"
+    )
+)
+
+# Sort cities within each service period
+ranking_data = ranking_data.sort_values(
+    ["period", "Rank"]
+)
+
+# Prepare readable table
+ranking_table = ranking_data[
+    [
+        "Rank",
+        "city",
+        "period",
+        "orders",
+        "total_contribution",
+        "contribution_per_order",
+        "Profitability Status",
+    ]
+].rename(
+    columns={
+        "Rank": "City Rank",
+        "city": "City",
+        "period": "Service Period",
+        "orders": "Delivered Orders",
+        "total_contribution": "Total Contribution",
+        "contribution_per_order": "Contribution / Order",
+    }
+)
+
+st.dataframe(
+    ranking_table.style.format(
+        {
+            "Total Contribution": "₹{:,.2f}",
+            "Contribution / Order": "₹{:,.2f}",
+        }
+    ),
+    hide_index=True,
+    width="stretch",
+)
+
 fig_city = px.bar(
     city_data,
     x="city",
@@ -732,6 +1007,59 @@ if night_mode:
     )
 
 st.plotly_chart(fig_city, width="stretch")
+
+
+# Management Decision and Action Plan
+st.divider()
+st.subheader("Management Decision & Action Plan")
+
+st.warning(
+    "**Overall decision: Do not expand night operations or introduce "
+    "blanket free delivery until contribution economics improve.**"
+)
+
+st.markdown("#### 1. City-level priorities")
+
+st.markdown(
+    """
+    - **Hyderabad:** Lowest night contribution per order. Prioritise
+      investigation of operating costs and delivery economics.
+    - **Gurugram:** Largest total night contribution loss. Investigate
+      the overall cost impact.
+    - **Mumbai and Bengaluru:** Monitor performance and identify
+      opportunities to improve contribution.
+    """
+)
+
+st.markdown("#### 2. Promotion strategy")
+
+st.markdown(
+    """
+    Free delivery increased night-order frequency by 14.86%, but
+    contribution per assigned user was ₹19.17 lower than Control.
+
+    Avoid blanket promotional expansion. Evaluate targeted offers
+    using customer-level contribution margin.
+    """
+)
+
+st.markdown("#### 3. Recommended next steps")
+
+st.markdown(
+    """
+    1. Investigate night operating costs, especially in Hyderabad and Gurugram.
+    2. Identify opportunities to improve contribution per delivered order.
+    3. Test targeted promotions rather than blanket free delivery.
+    4. Monitor order frequency, conversion and contribution together.
+    5. Reassess expansion only after sustainable unit economics improve.
+    """
+)
+
+st.caption(
+    "Management recommendations are based on the eight-week post-launch "
+    "analysis and the customer-level free-delivery experiment."
+)
+
 
 # Aggregated data explorer
 st.divider()
